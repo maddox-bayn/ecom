@@ -3,6 +3,8 @@ package Config
 import (
 	"fmt"
 	"os"
+
+	"github.com/joho/godotenv"
 )
 
 type Config struct {
@@ -14,7 +16,11 @@ type Config struct {
 	DBName     string
 }
 
-func intConfig() Config {
+var Envs = initConfig()
+
+func initConfig() Config {
+	godotenv.Load()
+
 	return Config{
 		PublicHost: getEnv("PUBLIC_HOST", "http://localhost"),
 		Port:       getEnv("PORT", "8080"),
