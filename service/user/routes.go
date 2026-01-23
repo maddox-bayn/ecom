@@ -40,13 +40,15 @@ func (h *Handler) handleresister(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	hashedPassward := ""
+
 	// if it doesnt we create the newuser
 
 	err = h.store.CreateUser(types.User{
 		FirstName: payload.FirstName,
 		LastName:  payload.LastName,
 		Email:     payload.Email,
-		Password:  payload.Password,
+		Password:  hashedPassward,
 	})
 	utils.WriteJson(w, http.StatusCreated, nil)
 }
