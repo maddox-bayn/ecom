@@ -19,3 +19,7 @@ func WriteJson(w http.ResponseWriter, status int, v any) error {
 
 	return json.NewEncoder(w).Encode(v)
 }
+
+func WriteError(w http.ResponseWriter, status int, err error) {
+	WriteJson(w, status, map[string]string{"error": err.Error()})
+}
