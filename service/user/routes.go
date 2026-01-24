@@ -6,6 +6,7 @@ import (
 
 	"github.com/gorilla/mux"
 	"github.com/maddox-bayn/ecom/cmd/utils"
+	"github.com/maddox-bayn/ecom/service/auth"
 	"github.com/maddox-bayn/ecom/types"
 )
 
@@ -40,7 +41,11 @@ func (h *Handler) handleresister(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	hashedPassward := ""
+	hashedPassward, err := auth.HashedPasswaord(payload.Password)
+	if err != nil {
+		utils.WriteError(w, http.StatusInternalServerError, err)
+		return
+	}
 
 	// if it doesnt we create the newuser
 
