@@ -1,9 +1,13 @@
 package user
 
 import (
+	"bytes"
+	"encoding/json"
 	"net/http"
+	"net/http/httptest"
 	"testing"
 
+	"github.com/gorilla/mux"
 	"github.com/maddox-bayn/ecom/types"
 )
 
@@ -13,12 +17,29 @@ func TestUserServiceHandlers(t *testing.T) {
 
 	t.Run("should failif the user paylaod is invalid", func(t *testing.T) {
 		payload := types.RegisterUserPayload{
-			FirstName: user,
-			LastName:  123,
+			FirstName: "john",
+			LastName:  "123",
 			Email:     "",
-			Password:  asd,
+			Password:  "password",
 		}
-		req, err := http.NewRequest(http.MethodPost, "/register", payload)
+
+		marshalled, err := json.Marshal(payload)
+		if err != nil {
+			t.Fatal(err)
+		}
+		req, err := http.NewRequest(http.MethodPost, "/register", bytes.NewReader(marshalled))
+		if err != nil {
+			t.Fatal(err)
+		}
+		rr := httptest.NewRecorder()
+		router := mux.NewRouter()
+
+		router.HandleFunc("/register", handler.handleRegister)
+		router.ServeHTTP(rr, req)
+
+		if rr.Code != http.StatusBadRequest {
+			t.Errorf("expected status code %d, got %d ", http.StatusBadRequest, rr.Code)
+		}
 	})
 }
 

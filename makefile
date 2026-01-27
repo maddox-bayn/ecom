@@ -1,8 +1,8 @@
 build:
-	go build -o main cmd/api/main.go
+	go build -o main cmd/main.go
 
 test:
 	go test -v ./...
 
 run:
-	go run cmd/api/main.go
+	go run cmd/main.go

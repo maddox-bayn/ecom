@@ -26,7 +26,7 @@ func main() {
 
 	intStorage(db)
 
-	server := api.NewApiServer(":8080", db)
+	server := api.NewApiServer(":"+Config.Envs.Port, db)
 	if err := server.Run(); err != nil {
 		log.Fatal(err)
 	}
